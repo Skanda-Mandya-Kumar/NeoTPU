@@ -58,7 +58,7 @@ Aligned full-word accesses; row-major matrices. Supported design sizes 2, 4, 8. 
 6. Compile the C driver with the NEORV32 firmware toolchain and matching NEOTPU_BASE. Call neotpu_gemm with valid matrices and compare against CPU execution.
 7. Add board constraints, synthesize, implement and verify timing before programming.
 
-No version-specific SoC wrapper or bitstream is supplied yet.
+A v1.9.9-specific SoC top is now supplied in integration/neotpu_soc.vhd. No verified bitstream is supplied.
 
 ## Performance
 
@@ -67,3 +67,17 @@ Peak N² MAC/cycle; two operations per MAC. Compute tile latency is 3N−1 cycle
 ## Roadmap
 
 RTL bus verification, NEORV32 wrapper, FPGA timing/resource measurements, DMA, banked BRAM, interrupts, quantization, transformer prefill kernels and measured CPU/accelerator partitioning. Current scratchpads are register-based; no full transformer, KV cache or DMA is implemented.
+
+## Integrated SoC quickstart
+
+See [pinned SoC guide](docs/pinned_soc.md) and [bring-up](docs/bringup.md). Run `make test` for the model, C fallback, RTL and bridge tests (requires Icarus Verilog). Run `python3 tools/workloads.py` for transformer shape estimates. The new tests have not been executed in the authoring environment.
+
+```sh
+git clone --branch v1.9.9 --depth 1 https://github.com/stnolting/neorv32.git
+export NEORV32_HOME="$PWD/neorv32"
+cd NeoTPU
+vivado -mode batch -source fpga/create_soc.tcl
+make -C integration/firmware NEORV32_HOME="$NEORV32_HOME" exe
+```
+
+The Vivado script attempts synthesis only. Board implementation, timing closure, bootloader upload and UART correctness checks remain unverified. Standalone extension modules are described in [extensions](docs/extensions.md).
