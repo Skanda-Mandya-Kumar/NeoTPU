@@ -2,6 +2,18 @@
 
 A TPU-inspired experimental INT8 inference coprocessor for the NEORV32 softcore. This starter implements an output-stationary systolic array, MMIO control and a tiled C GEMM runtime. FPGA integration is not yet validated.
 
+## Motivation
+
+Exploring transformer prefill made me curious about what happens beneath matrix multiplication. I wanted to see how a RISC-V CPU could hand off arithmetic to an array of cooperating processing elements.
+
+## Problem Statement
+
+Offloading computation only helps when arithmetic reuse outweighs data movement and control overhead.
+
+## Project Objectives
+
+Explore INT8 systolic arrays, scratchpads, MMIO and tiled workload partitioning.
+
 ## Architecture
 
 ```mermaid
